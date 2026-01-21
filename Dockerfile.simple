@@ -1,0 +1,17 @@
+FROM golang:1.21-alpine
+
+WORKDIR /app
+
+# Создаем go.mod и копируем код
+COPY main.go .
+
+# Создаем минимальный go.mod файл
+RUN echo 'module async-calculator-service' > go.mod && \
+    echo 'go 1.21' >> go.mod
+
+# Компилируем без зависимостей
+RUN CGO_ENLED=0 GOOS=linux go build -o async-service main.go
+
+EXPOSE 8082
+
+CMD ["./async-service"]
